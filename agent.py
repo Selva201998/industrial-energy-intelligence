@@ -20,8 +20,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days": {
-                        "type": "string",
-                        "description": "Number of days to average over. Default: '7'.",
+                        "type": "integer",
+                        "description": "Number of days to average over. MUST be an integer number, e.g. 7 (no quotes). Default: 7.",
                     }
                 },
                 "required": [],
@@ -40,8 +40,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days_history": {
-                        "type": "string",
-                        "description": "Days of history to use for the forecast. Default: '14'.",
+                        "type": "integer",
+                        "description": "Days of history to use. MUST be an integer number, e.g. 14 (no quotes). Default: 14.",
                     }
                 },
                 "required": [],
@@ -57,8 +57,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days": {
-                        "type": "string",
-                        "description": "Number of days of history to use. Default: '7'.",
+                        "type": "integer",
+                        "description": "Number of days of history to use. MUST be an integer number, e.g. 7 (no quotes). Default: 7.",
                     }
                 },
                 "required": [],
@@ -74,8 +74,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days": {
-                        "type": "string",
-                        "description": "Number of days of history to use. Default: '7'.",
+                        "type": "integer",
+                        "description": "Number of days of history to use. MUST be an integer number, e.g. 7 (no quotes). Default: 7.",
                     }
                 },
                 "required": [],
@@ -93,12 +93,7 @@ TOOLS = [
             ),
             "parameters": {
                 "type": "object",
-                "properties": {
-                    "_dummy": {
-                        "type": "string",
-                        "description": "Unused. Do not pass any arguments.",
-                    }
-                },
+                "properties": {},
                 "required": [],
             },
         },
@@ -115,12 +110,7 @@ TOOLS = [
             ),
             "parameters": {
                 "type": "object",
-                "properties": {
-                    "_dummy": {
-                        "type": "string",
-                        "description": "Unused. Do not pass any arguments.",
-                    }
-                },
+                "properties": {},
                 "required": [],
             },
         },
@@ -137,12 +127,7 @@ TOOLS = [
             ),
             "parameters": {
                 "type": "object",
-                "properties": {
-                    "_dummy": {
-                        "type": "string",
-                        "description": "Unused. Do not pass any arguments.",
-                    }
-                },
+                "properties": {},
                 "required": [],
             },
         },
