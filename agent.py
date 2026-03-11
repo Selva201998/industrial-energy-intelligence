@@ -20,8 +20,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days": {
-                        "type": "integer",
-                        "description": "Number of days to average over. Default: 7.",
+                        "type": "string",
+                        "description": "Number of days to average over. Default: '7'.",
                     }
                 },
                 "required": [],
@@ -40,8 +40,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days_history": {
-                        "type": "integer",
-                        "description": "Days of history to use for the forecast. Default: 14.",
+                        "type": "string",
+                        "description": "Days of history to use for the forecast. Default: '14'.",
                     }
                 },
                 "required": [],
@@ -57,8 +57,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days": {
-                        "type": "integer",
-                        "description": "Number of days of history to use. Default: 7.",
+                        "type": "string",
+                        "description": "Number of days of history to use. Default: '7'.",
                     }
                 },
                 "required": [],
@@ -74,8 +74,8 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "days": {
-                        "type": "integer",
-                        "description": "Number of days of history to use. Default: 7.",
+                        "type": "string",
+                        "description": "Number of days of history to use. Default: '7'.",
                     }
                 },
                 "required": [],
