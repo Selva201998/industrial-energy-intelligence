@@ -163,19 +163,21 @@ def run_agent(question: str) -> str:
                 "IMPORTANT: You have access to real-time data tools. When answering any question about energy data, "
                 "you MUST call the appropriate tool and use its result. "
                 "Do NOT describe what a function does — CALL IT and report the actual result. "
-                "When using tools that take integer parameters like 'days', always pass a plain number without quotes, e.g. 7 not '7'."
+                "When using tools that take integer parameters like 'days', always pass a plain number without quotes, e.g. 7 not '7'. "
+                "CRITICAL: If a tool call fails, respond with 'I was unable to retrieve that data.' — "
+                "do NOT make up or guess any numbers, dates, or values."
             ),
         },
         {"role": "user", "content": question},
     ]
 
-    max_iterations = 5
-    for _ in range(max_iterations):
+    tool_choice = "auto"
+    for _ in range(5):
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="llama-3.1-8b-instant",
             messages=messages,
             tools=TOOLS,
-            tool_choice="auto",
+            tool_choice=tool_choice,
             temperature=0,
         )
         choice = response.choices[0]
@@ -189,7 +191,9 @@ def run_agent(question: str) -> str:
                 name = tool_call.function.name
                 
                 try:
-                    args = json.loads(tool_call.function.arguments)
+                    args = json.loads(tool_call.function.arguments or "{}")
+                    if args is None:
+                        args = {}
                     
                     # Force string arguments to integers where required
                     for k, v in args.items():
@@ -205,7 +209,6 @@ def run_agent(question: str) -> str:
                         }
                     )
                 except Exception as e:
-                    # Feed the error back to the LLM instead of crashing the backend
                     messages.append(
                         {
                             "role": "tool",
@@ -213,8 +216,9 @@ def run_agent(question: str) -> str:
                             "tool_call_id": tool_call.id,
                         }
                     )
+            # After tools have been executed, force the next call to summarize
+            tool_choice = "none"
         else:
-            # Unexpected finish_reason (e.g. 'length') — return whatever we have
             if choice.message.content:
                 return choice.message.content
             break
