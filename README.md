@@ -2,6 +2,8 @@
 
 ## Overview
 
+![Jouly AI Energy Manager Interface](assets/ui_screenshot.png)
+
 This project implements an **AI-powered assistant for energy managers** that analyzes industrial electricity consumption data and answers operational questions using analytical tools.
 
 The assistant combines:
