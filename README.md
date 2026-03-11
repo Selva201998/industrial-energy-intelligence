@@ -231,6 +231,8 @@ In many industrial settings, engineering a "Weekday vs. Weekend" feature improve
 
 However, exploratory data analysis of this specific dataset revealed that the physical plant operates a massive, consistent baseload 24/7. Consumption on Saturday and Sunday (e.g., ~43,714 kW and ~42,996 kW, respectively) is on par with, or even exceeds, peak midweek consumption (e.g., Wednesday at ~42,988 kW). 
 
+![Load Profile Chart by Day of Week](assets/load_profile_chart.png)
+
 Because the load profile is agnostic to the day of the week, adding a `is_weekend` split into the forecasting methodology would artificially bifurcate the data and weaken the model rather than improve it.
 
 ### Improved Error Handling
