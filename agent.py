@@ -169,7 +169,8 @@ def run_agent(question: str) -> str:
         {"role": "user", "content": question},
     ]
 
-    while True:
+    max_iterations = 5
+    for _ in range(max_iterations):
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=messages,
@@ -212,6 +213,13 @@ def run_agent(question: str) -> str:
                             "tool_call_id": tool_call.id,
                         }
                     )
+        else:
+            # Unexpected finish_reason (e.g. 'length') — return whatever we have
+            if choice.message.content:
+                return choice.message.content
+            break
+
+    return "I was unable to complete the analysis. Please try again."
 
 
 if __name__ == "__main__":
