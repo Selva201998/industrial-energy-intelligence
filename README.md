@@ -203,6 +203,12 @@ Several analytical tools were implemented to support operational questions:
 
 These tools allow the assistant to answer a wide range of operational questions.
 
+### Dashboards View
+
+The application also includes a frontend dashboard to visualize historical consumption data trends (7D, 14D, 1M, All) pulled directly from the time-series database.
+
+![Power Consumption Dashboard](assets/power_consumption.png)
+
 ---
 
 # 5. New Feature Added: Typical Base Load
