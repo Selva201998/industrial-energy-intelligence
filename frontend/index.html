@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jouly | Energy Assistant</title>
+    <!-- Modern web font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <div class="sidebar">
+        <div class="logo">Jouly.</div>
+        <div class="subtitle">AI Energy Manager</div>
+        <nav class="nav-menu">
+          <a href="#" class="nav-item active" id="chatViewMenu">Analysis Chat</a>
+          <a href="#" class="nav-item" id="dashboardMenu">Dashboards</a>
+          <a href="#" class="nav-item">Sensors</a>
+          <a href="#" class="nav-item">Settings</a>
+        </nav>
+      </div>
+
+      <main class="chat-container">
+        <header class="chat-header">
+          <h1>Energy Insights</h1>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            System Online
+          </div>
+        </header>
+
+        <div id="chatView">
+          <div class="chat-history" id="chatHistory">
+          <!-- Initial AI greeting -->
+          <div class="message ai-message">
+            <div class="avatar">J</div>
+            <div class="bubble">
+              Hello! I'm Jouly, your AI energy manager. I can help analyze the factory's power readings. How can I assist you today?
+            </div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <form id="chatForm">
+            <div class="input-wrapper">
+              <input 
+                type="text" 
+                id="messageInput" 
+                placeholder="Ask about peak load forecasting, base consumption..." 
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="sendBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+            <div class="typing-indicator hidden" id="typingIndicator">
+              Jouly is thinking <span class="dot-typing"></span>
+            </div>
+          </form>
+        </div>
+        </div>
+        
+        <!-- Dashboard View (Initially Hidden) -->
+        <div class="dashboard-view hidden" id="dashboardView">
+          <div class="card">
+            <div class="card-header">
+              <h2>Power Consumption Over Time</h2>
+              <div class="period-selector" id="periodSelector">
+                <button class="period-btn" data-days="7">7D</button>
+                <button class="period-btn" data-days="14">14D</button>
+                <button class="period-btn active" data-days="30">1M</button>
+                <button class="period-btn" data-days="0">All</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="consumptionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
