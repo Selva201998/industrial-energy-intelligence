@@ -54,6 +54,14 @@ The model produces explanations such as:
 
 This makes the forecast **transparent and trustworthy for operational decision-making**.
 
+### Omission of Complex Feature Engineering
+
+Extensive feature engineering (such as rolling windows, lag features, or one-hot encoded temporal features) was intentionally omitted for three reasons:
+
+1. **Dataset Scale:** The dataset is extremely small (30 days of 15-minute intervals). Engineering complex lag features would rapidly consume degrees of freedom and require truncating a significant percentage of the training data.
+2. **Cyclical Predictability:** Industrial load is heavily deterministic based on human schedules and machine cycles. Simply grouping by time-of-day naturally captures the most important signal without mathematical overhead.
+3. **LLM Explainability:** The system acts as a reasoning tool for an AI agent. An agent can easily and confidently explain an average daily profile to an energy manager. Explaining a prediction derived from a Random Forest trained on 15 lag features would be opaque and reduce user trust.
+
 ### Peak Load Definition
 
 Peak load is defined as the **90th percentile of historical demand**.
