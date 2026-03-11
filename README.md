@@ -225,17 +225,13 @@ Understanding base load helps identify:
 
 If more time were available, the following enhancements could improve the system.
 
-### Weekday vs Weekend Forecasting
+### Data-Driven Feature Selection (Why No Weekday/Weekend Split in Future Improvements)
 
-Industrial loads often differ between weekdays and weekends.
+In many industrial settings, engineering a "Weekday vs. Weekend" feature improves forecasting models because factories shut down on Sundays. 
 
-The forecasting model could be extended using:
+However, exploratory data analysis of this specific dataset revealed that the physical plant operates a massive, consistent baseload 24/7. Consumption on Saturday and Sunday (e.g., ~43,714 kW and ~42,996 kW, respectively) is on par with, or even exceeds, peak midweek consumption (e.g., Wednesday at ~42,988 kW). 
 
-```python
-groupby(["weekday", "time_of_day"])
-```
-
-This would improve prediction accuracy.
+Because the load profile is agnostic to the day of the week, adding a `is_weekend` split into the forecasting methodology would artificially bifurcate the data and weaken the model rather than improve it.
 
 ### Improved Error Handling
 
