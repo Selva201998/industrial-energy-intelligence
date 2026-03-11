@@ -120,10 +120,10 @@ TOOLS = [
         "function": {
             "name": "get_load_variability",
             "description": (
-                "Measures how stable or volatile the factory's electricity consumption is over all historical data. "
+                "CALL THIS FUNCTION to measure how stable or volatile the factory's electricity consumption is. "
                 "Returns the variability index (coefficient of variation = std / mean). "
-                "Use this when the user asks: 'How stable is our electricity usage?', "
-                "'Is our consumption fluctuating?', or 'How consistent is the load?'"
+                "You MUST call this function and report its result when the user asks: "
+                "'How stable is our electricity usage?', 'Are there fluctuations?', or 'How consistent is the load?'"
             ),
             "parameters": {
                 "type": "object",
@@ -159,7 +159,11 @@ def run_agent(question: str) -> str:
             "role": "system",
             "content": (
                 "You are an AI assistant for energy managers at industrial companies. "
-                "Always answer in English, precisely and in a way that non-technical users can understand."
+                "Always answer in English, precisely and in a way that non-technical users can understand. "
+                "IMPORTANT: You have access to real-time data tools. When answering any question about energy data, "
+                "you MUST call the appropriate tool and use its result. "
+                "Do NOT describe what a function does — CALL IT and report the actual result. "
+                "When using tools that take integer parameters like 'days', always pass a plain number without quotes, e.g. 7 not '7'."
             ),
         },
         {"role": "user", "content": question},
@@ -171,6 +175,7 @@ def run_agent(question: str) -> str:
             messages=messages,
             tools=TOOLS,
             tool_choice="auto",
+            temperature=0,
         )
         choice = response.choices[0]
 
