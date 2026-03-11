@@ -70,6 +70,7 @@ This forecasting approach assumes **stable operational schedules**.
 If the factory significantly changes production patterns, adds equipment, or shuts down shifts, the forecast accuracy may decrease.
 
 **Future Mitigation (Concept Drift Detection)**
+
 To handle such schedule shifts autonomously, the system could calculate the average load of the most recent 24 hours against the previous 13 days. If the difference exceeds a certain threshold (e.g., a 20% drop in base load), the system would append a disclaimer warning the user of recent anomalous load behavior.
 
 ---
