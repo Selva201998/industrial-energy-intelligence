@@ -1,6 +1,6 @@
-# Jouly — Technical Task
+# Industrial Energy Intelligence — Original Project Brief
 
-**Time:** ~2 hours
+**Original task time estimate:** ~2 hours
 **Tools:** Claude Code, Google, whatever you normally use
 
 ---
@@ -12,14 +12,14 @@ python -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python generate_data.py         # creates data.csv
-export GROQ_API_KEY=...         # we'll provide the key
+export GROQ_API_KEY=...         # configure your own API key
 ```
 
 ---
 
 ## Background
 
-Jouly is an AI assistant for energy managers at German industrial companies. You're getting a lean version of our backend:
+This project is an AI assistant for energy managers at industrial companies. You're getting a lean version of our backend:
 
 - `analytics_library.py` — analysis functions (one already implemented as an example)
 - `agent.py` — AI agent with tool calling (Groq is a fast LLM API — the client is fully set up)
