@@ -1,8 +1,8 @@
-# Jouly Technical Task Submission
+# Industrial Energy Intelligence — AI Analytics & Peak Load Forecasting
 
 ## Overview
 
-![Jouly AI Energy Manager Interface](assets/ui_screenshot.png)
+![Industrial Energy Intelligence Dashboard](assets/ui_screenshot.png)
 
 This project implements an **AI-powered assistant for energy managers** that analyzes industrial electricity consumption data and answers operational questions using analytical tools.
 

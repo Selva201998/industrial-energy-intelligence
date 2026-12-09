@@ -18,7 +18,7 @@ function appendMessage(text: string, sender: 'user' | 'ai') {
   
   const avatar = document.createElement('div');
   avatar.className = 'avatar';
-  avatar.textContent = sender === 'user' ? 'U' : 'J';
+  avatar.textContent = sender === 'user' ? 'U' : 'E';
   
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
